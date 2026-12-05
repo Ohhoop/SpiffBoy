@@ -76,8 +76,10 @@ end
 end
 
 local function L(text,width)
-local a={""}
-for h in string.gmatch(text,"[^ ]+")do
+local a={}
+for m in string.gmatch(text.."\n","(.-)\n")do
+a[#a+1]=""
+for h in string.gmatch(m,"[^ ]+")do
 local i=a[#a]
 local l=h
 if i~=""then
@@ -92,6 +94,7 @@ end
 K(a,h,width)
 else
 a[#a+1]=h
+end
 end
 end
 return a
@@ -159,30 +162,36 @@ function SpiffBoyAnnouncementWindow:layout()
 local l=self.scale
 local h=self:columnWidth()
 local i=self:titleBarHeight()+b
-local x,y=q*j*l,r*j*l
-local w=#self.shots*y+(#self.shots-1)*g
+local y,M=q*j*l,r*j*l
+local w=#self.shots*M+(#self.shots-1)*g
 self.labelX=b+math.floor((h-e*l)/2)
 self.labelY=i
 self.lines={}
 local a=i+n*l+g
 a=self:addLines(getText(c.textKey(self.game,"Genre")),a,h,B)
 a=self:addLines(getText(c.textKey(self.game,"Pitch")),a,h,o)+g
-for M,m in ipairs({self.getButton,self.laterButton})do
+for x,m in ipairs({self.getButton,self.laterButton})do
 m:setX(b)
 m:setY(a)
 m:setWidth(h)
 a=m:getBottom()+g
 end
+local N=#self.lines+1
 a=self:addLines(getText("UI_SpiffBoy_Announce_Once"),a,h,o)+g
+if self.game.trailer then
 a=self:addLines(getText("UI_SpiffBoy_Announce_Trailer"),a,h,o)+g
+end
 local m=math.max(a,i+w-self.muteTick:getHeight())
+for x=N,#self.lines do
+self.lines[x].y=self.lines[x].y+m-a
+end
 self.muteTick:setX(b)
 self.muteTick:setY(m)
 self.shotsX=b+h+b
 self.shotsY=i
-local M=self.shotsX+x+b
-local N=f(self.title)+2*self:titleBarHeight()+2*b
-self:setWidth(math.max(M,N))
+local x=self.shotsX+y+b
+local O=f(self.title)+2*self:titleBarHeight()+2*b
+self:setWidth(math.max(x,O))
 self:setHeight(math.max(m+self.muteTick:getHeight(),i+w)+b)
 end
 

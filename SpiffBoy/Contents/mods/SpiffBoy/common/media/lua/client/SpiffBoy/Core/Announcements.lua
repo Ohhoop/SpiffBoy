@@ -1,6 +1,7 @@
 -- SpiffBoy (c) 2026 Ohhoop. All rights reserved. See LICENSE.txt.
 require"PZAPI/ModOptions"
 require"SpiffBoy/Core/Core"
+require"SpiffBoy/Core/Storage"
 require"SpiffBoy/Core/ConsolePosition"
 
 SpiffBoy.Announcements=SpiffBoy.Announcements or{}
@@ -9,7 +10,8 @@ local a=SpiffBoy.Announcements
 a.ART="media/ui/SpiffBoy/Announcements/"
 a.LABEL="label"
 a.GAMES={
-{id="BeforeTheBell",mod="BeforeTheBell",workshop="3838972108",shots={"shot_1","shot_2"}},
+{id="BeforeTheBell",mod="BeforeTheBell",workshop="3838972108",shots={"shot_1","shot_2"},trailer=true},
+{id="Doom",mod="SpiffBoyDoom",workshop="3851384977",shots={"shot_1","shot_2"}},
 }
 
 local f="SpiffBoy/Announcements.ini"
@@ -25,7 +27,7 @@ if b then
 return b
 end
 b={}
-local d=getFileReader(f,false)
+local d=SpiffBoy.Storage.reader(f)
 if not d then
 return b
 end
@@ -43,7 +45,7 @@ return b
 end
 
 local function e()
-local d=getFileWriter(f,true,false)
+local d=SpiffBoy.Storage.writer(f)
 for k in pairs(b)do
 d:writeln(c..k)
 end

@@ -1,5 +1,6 @@
 -- SpiffBoy (c) 2026 Ohhoop. All rights reserved. See LICENSE.txt.
 require"SpiffBoy/Core/Core"
+require"SpiffBoy/Core/Storage"
 
 SpiffBoy.GuideMemory=SpiffBoy.GuideMemory or{}
 local b=SpiffBoy.GuideMemory
@@ -21,7 +22,7 @@ if a then
 return a
 end
 a={opensWithConsole=true,worlds={}}
-local f=getFileReader(g,false)
+local f=SpiffBoy.Storage.reader(g)
 if not f then
 return a
 end
@@ -41,7 +42,7 @@ return a
 end
 
 local function f()
-local e=getFileWriter(g,true,false)
+local e=SpiffBoy.Storage.writer(g)
 e:writeln(h..tostring(a.opensWithConsole))
 for k in pairs(a.worlds)do
 e:writeln(c..k)
