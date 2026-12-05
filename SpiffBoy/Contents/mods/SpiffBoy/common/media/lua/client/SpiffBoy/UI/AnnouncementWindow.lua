@@ -100,6 +100,16 @@ end
 return a
 end
 
+local function w(game)
+local a=SpiffBoy.Textures.commonFolder(SpiffBoy.MOD_ID)
+local i=SpiffBoy.Textures.get(a,c.artPath(game,c.LABEL),true)
+local h={}
+for l,m in ipairs(game.shots)do
+h[l]=SpiffBoy.Textures.get(a,c.artPath(game,m),true)
+end
+return i,h
+end
+
 function SpiffBoyAnnouncementWindow:new(game,scale)
 local a=ISCollapsableWindow.new(self,0,0,e,n)
 setmetatable(a,self)
@@ -108,12 +118,7 @@ a.resizable=false
 a.title=getText("UI_SpiffBoy_Announce_Title")
 a.game=game
 a.scale=scale
-local h=SpiffBoy.Textures.commonFolder(SpiffBoy.MOD_ID)
-a.label=SpiffBoy.Textures.get(h,c.artPath(game,c.LABEL),true)
-a.shots={}
-for i,l in ipairs(game.shots)do
-a.shots[i]=SpiffBoy.Textures.get(h,c.artPath(game,l),true)
-end
+a.label,a.shots=w(game)
 return a
 end
 
@@ -162,37 +167,37 @@ function SpiffBoyAnnouncementWindow:layout()
 local l=self.scale
 local h=self:columnWidth()
 local i=self:titleBarHeight()+b
-local y,M=q*j*l,r*j*l
-local w=#self.shots*M+(#self.shots-1)*g
+local M,N=q*j*l,r*j*l
+local x=#self.shots*N+(#self.shots-1)*g
 self.labelX=b+math.floor((h-e*l)/2)
 self.labelY=i
 self.lines={}
 local a=i+n*l+g
 a=self:addLines(getText(c.textKey(self.game,"Genre")),a,h,B)
 a=self:addLines(getText(c.textKey(self.game,"Pitch")),a,h,o)+g
-for x,m in ipairs({self.getButton,self.laterButton})do
+for y,m in ipairs({self.getButton,self.laterButton})do
 m:setX(b)
 m:setY(a)
 m:setWidth(h)
 a=m:getBottom()+g
 end
-local N=#self.lines+1
+local O=#self.lines+1
 a=self:addLines(getText("UI_SpiffBoy_Announce_Once"),a,h,o)+g
 if self.game.trailer then
 a=self:addLines(getText("UI_SpiffBoy_Announce_Trailer"),a,h,o)+g
 end
-local m=math.max(a,i+w-self.muteTick:getHeight())
-for x=N,#self.lines do
-self.lines[x].y=self.lines[x].y+m-a
+local m=math.max(a,i+x-self.muteTick:getHeight())
+for y=O,#self.lines do
+self.lines[y].y=self.lines[y].y+m-a
 end
 self.muteTick:setX(b)
 self.muteTick:setY(m)
 self.shotsX=b+h+b
 self.shotsY=i
-local x=self.shotsX+y+b
-local O=f(self.title)+2*self:titleBarHeight()+2*b
-self:setWidth(math.max(x,O))
-self:setHeight(math.max(m+self.muteTick:getHeight(),i+w)+b)
+local y=self.shotsX+M+b
+local P=f(self.title)+2*self:titleBarHeight()+2*b
+self:setWidth(math.max(y,P))
+self:setHeight(math.max(m+self.muteTick:getHeight(),i+x)+b)
 end
 
 function SpiffBoyAnnouncementWindow:render()
@@ -282,7 +287,7 @@ c.markSeen(a)
 return SpiffBoyAnnouncementWindow.open(a,left,top,width,height)
 end
 
-local function y()
+local function M()
 local a=getCore()
 h(0,0,a:getScreenWidth(),a:getScreenHeight())
 end
@@ -292,16 +297,24 @@ if SpiffBoyGuideWindow.instance or consoleWindow.playerObj:getJoypadBind()>=0 th
 return
 end
 local i,l=getPlayerScreenLeft(k),getPlayerScreenTop(k)
-local m,w=getPlayerScreenWidth(k),getPlayerScreenHeight(k)
-local a=h(i,l,m,w)
+local m,x=getPlayerScreenWidth(k),getPlayerScreenHeight(k)
+local a=h(i,l,m,x)
 if not a then
 return
 end
-local x=consoleWindow:getX()-b-a:getWidth()
+local y=consoleWindow:getX()-b-a:getWidth()
 if consoleWindow.position==SpiffBoy.ConsolePosition.LEFT then
-x=consoleWindow:getRight()+b
+y=consoleWindow:getRight()+b
 end
-a:placeInside(x,a:getY(),i,l,m,w)
+a:placeInside(y,a:getY(),i,l,m,x)
 end
 
-Events.OnMainMenuEnter.Add(y)
+local function i()
+local a=c.pending()
+if a then
+w(a)
+end
+end
+
+Events.OnGameBoot.Add(i)
+Events.OnMainMenuEnter.Add(M)

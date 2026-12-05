@@ -6,5 +6,5 @@
 	"visibility"		"0"
 	"contentfolder"		"SpiffBoy/Contents"
 	"previewfile"		"../Development/art/presentation/thumbnail.gif"
-	"changenote"		"0.3.1: the new game window announces Doom - A SpiffBoy Experiment, in every language; from build 42.23 the console keeps its files in the storage folder of the mod; the default keys of the console sit in each version folder"
+	"changenote"		"0.3.2: the pictures of the new game window load as the game starts, so they show as soon as the window opens"
 }
